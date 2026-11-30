@@ -26,11 +26,14 @@ test("cancel releases hold and schedule link works on the same route", async ({
   ).toBeEnabled();
 });
 test("expired hold cannot confirm", async ({ page }) => {
+  // Control the clock before app timers are registered, then wait until the
+  // asynchronous IndexedDB hold has committed before advancing past expiry.
+  await page.clock.install();
   await page.goto("./");
   await choose(page);
   await page.getByRole("button", { name: "Ghế A1", exact: true }).click();
   await page.getByRole("button", { name: "Giữ ghế & tiếp tục" }).click();
-  await page.clock.install();
+  await expect(page.locator("#countdown")).toBeVisible();
   await page.clock.fastForward(301000);
   await expect(page.locator("#countdown")).toHaveText("Đã hết hạn");
   await page.getByRole("checkbox").check();
