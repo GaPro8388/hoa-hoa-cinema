@@ -1,0 +1,10 @@
+{
+  "project": "Hoà Hoà Cinema",
+  "group": 7,
+  "source_commit": "51990bf8cade2039ea74c5901fe7e13175af6f3e",
+  "source_tree": "d8c14611fe97135edb487fa69d8aa08a816f5636",
+  "ci": "https://github.com/GaPro8388/hoa-hoa-cinema/actions/runs/46449520545",
+  "mode": "browser-local-demo",
+  "checkout": "simulated-only",
+  "supabase_connected": false
+}
