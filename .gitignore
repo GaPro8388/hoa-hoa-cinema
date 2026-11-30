@@ -155,3 +155,10 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+# Group 7 build and runtime artifacts
+dist/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
