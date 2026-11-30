@@ -2,7 +2,13 @@
 
 Đồ án hệ thống đặt vé xem phim tiếng Việt — **Nhóm 7**. Chủ nhiệm: **Phạm Phước Hòa**. Thành viên: Phạm Tuấn Anh. Mã nguồn MIT, public; phim, hình minh họa và dữ liệu đều được tạo riêng cho đồ án.
 
-## Chạy demo
+## Chạy online
+
+Mở **[Hoà Hoà Cinema trên GitHub Pages](https://gapro8388.github.io/hoa-hoa-cinema/)** để dùng ngay, không cần cài đặt. Chọn phim → suất chiếu → ghế → xác nhận thanh toán mô phỏng → xem vé QR.
+
+Bản online hiện là demo: dữ liệu đặt vé lưu trên trình duyệt, chưa đồng bộ nhiều thiết bị hoặc kết nối Supabase. Không thu tiền thật. Có thể dùng hai tab cùng trình duyệt để thử tranh chấp ghế.
+
+## Chạy local để phát triển
 
 Yêu cầu Node.js 22+ (CI dùng Node 24). Lần đầu cần mạng để tải thư viện:
 
@@ -40,7 +46,11 @@ CI còn chạy `npm run test:postgres` trên PostgreSQL 17 với hai kết nối
 
 ## Review và triển khai
 
-Phát triển từ `v3/project-foundation`, thay đổi trên `hhc/group7-offline-booking`, PR hướng vào `main`; liên kết issue #1. **Không tự merge.** Workflow Pages chỉ chạy sau khi kiểm thử trên push vào `main` thành công. Sau review/merge, chủ repo chọn Settings → Pages → Source: GitHub Actions. Địa chỉ dự kiến: `https://gapro8388.github.io/hoa-hoa-cinema/`; chỉ coi là đã xuất bản khi workflow deploy thành công. PR không tự xuất bản.
+Phát triển từ `v3/project-foundation`, thay đổi trên `hhc/group7-offline-booking`, [PR #2](https://github.com/GaPro8388/hoa-hoa-cinema/pull/2) hướng vào `main`; liên kết issue #1. **Không tự merge.**
+
+Bản online được xuất bản riêng từ nhánh `gh-pages`, thư mục `/` (root), chứa build từ source commit `51990bf8cade2039ea74c5901fe7e13175af6f3e` đã qua CI. `deployment.json` công khai ghi nguồn build và trạng thái mô phỏng. Nhánh này chứa tài nguyên đã đóng gói, không sửa tay JavaScript trên nhánh xuất bản; `main` vẫn chờ review.
+
+Để cập nhật demo trước merge: kiểm thử source branch, chạy `npm run build`, đưa toàn bộ nội dung `dist/` cùng `.nojekyll` và thông tin nguồn build lên `gh-pages`, rồi kiểm tra workflow Pages và luồng đặt vé tại URL công khai. Sau review/merge, có thể chuyển Settings → Pages → Source: GitHub Actions để dùng workflow `Deploy reviewed demo to Pages`, chỉ xuất bản sau kiểm thử trên push `main` thành công.
 
 Xem [kiến trúc, ERD, use case và kịch bản bảo vệ](docs/academic.md), [hướng dẫn Supabase và bảo mật](docs/supabase.md), [ma trận kiểm thử](docs/verification.md).
 
