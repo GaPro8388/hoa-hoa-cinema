@@ -1,10 +1,15 @@
 {
   "project": "Hoà Hoà Cinema",
   "group": 7,
-  "source_commit": "51990bf8cade2039ea74c5901fe7e13175af6f3e",
-  "source_tree": "d8c14611fe97135edb487fa69d8aa08a816f5636",
-  "ci": "https://github.com/GaPro8388/hoa-hoa-cinema/actions/runs/46449520545",
-  "mode": "browser-local-demo",
-  "checkout": "simulated-only",
-  "supabase_connected": false
+  "lead": "Phạm Phước Hòa",
+  "version": "2.0.0",
+  "source_commit": "bcc58b5f213c655076934597ce43e608bdd21ebb",
+  "source_tree": "84ab08acceab7a1042d6b38579437a4a885f9a68",
+  "pull_request": "https://github.com/GaPro8388/hoa-hoa-cinema/pull/3",
+  "ci": "https://github.com/GaPro8388/hoa-hoa-cinema/actions/runs/46466209899",
+  "film_count": 35,
+  "checkout": "simulated",
+  "storage": "browser IndexedDB",
+  "supabase_connected": false,
+  "published_at": "2026-11-30T16:52:20.1441387Z"
 }
