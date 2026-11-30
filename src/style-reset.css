@@ -1,0 +1,2 @@
+/* Small predictable baseline; all fonts are installed system fonts. */
+html{scroll-behavior:smooth}button,input,select,textarea{font-family:inherit}button::-moz-focus-inner{border:0}[hidden]{display:none!important}dialog:not([open]){display:none}body:has(dialog[open]){overflow:hidden}
