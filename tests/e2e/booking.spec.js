@@ -86,8 +86,8 @@ test("expired hold cannot confirm or modify combos", async ({ page }) => {
   await hold(page);
   await expect(page.locator("[data-countdown]")).toBeVisible();
   await page.clock.fastForward(301000);
-  await expect(page.locator("[data-countdown]")).toHaveText("Đã hết hạn");
-  await expect(page.locator("[data-save-combos]")).toBeDisabled();
+  await expect(page.getByRole('heading',{name:'Giữ chỗ đã hết hạn',exact:true})).toBeVisible();
+  await expect(page.locator("[data-save-combos]")).toHaveCount(0);
 });
 test("two tabs race yields one hold", async ({ page, context }) => {
   const second = await context.newPage();
@@ -174,6 +174,7 @@ test("dashboard edits existing film, validates schedule overlap and saves combo 
   await page.getByLabel("Ngày giờ", { exact: true }).fill(`${tomorrow}T12:00`);
   await page.getByRole("button", { name: "Lưu suất chiếu" }).click();
   await expect(page.getByRole("status")).toContainText("trùng");
+  await page.getByRole('button',{name:'Đóng',exact:true}).click();
   await page.getByRole("button", { name: "Combo", exact: true }).click();
   const combo = page.locator('[data-admin-combo="duo"]');
   await combo.getByLabel("Giá mô phỏng (đ)").fill("139000");

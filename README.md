@@ -1,56 +1,57 @@
-# HOÀ HOÀ CINEMA · Premium v2
+# HOÀ HOÀ CINEMA · React + Express v3
 
-**[Mở website online](https://gapro8388.github.io/hoa-hoa-cinema/)** · Đồ án Nhóm 7 · Chủ nhiệm **Phạm Phước Hòa** · Thành viên Phạm Tuấn Anh.
+Đồ án **Nhóm 7** · Chủ nhiệm **Phạm Phước Hòa** · Thành viên Phạm Tuấn Anh.
 
-Giao diện điện ảnh tiếng Việt với 35 phim có thật, hình tham khảo và trailer, đặt vé bốn bước và Dashboard thực hành. Đây là **mô phỏng học thuật**, không phải dịch vụ bán vé thương mại. Thanh toán không thu tiền, QR không có giá trị vào rạp.
+**Frontend: React.js. Backend: Node.js + Express.js.** Giao diện điện ảnh tiếng Việt với 35 phim thật, lịch chiếu/ghế/combo mô phỏng, checkout giả lập, QR và Dashboard. Dự án độc lập với TTTM-app, không thu tiền thật.
 
-## Trải nghiệm
+## Chạy full stack
 
-- Spotlight phim, thư viện 35 phim, tìm kiếm không dấu, lọc/sắp xếp và lưu phim yêu thích.
-- Trang chi tiết: tên Việt/Anh, năm, thời lượng, thể loại, đạo diễn, diễn viên và giới thiệu. Trailer YouTube chỉ tải sau thao tác của người dùng; có liên kết mở trực tiếp dự phòng.
-- Lịch 7 ngày nối tiếp, 3 rạp giả lập, 12 phòng × 80 ghế. Chọn ghế thường/VIP/đôi, tối đa 8 ghế, giữ 5 phút, hủy/hết hạn và chống trùng giữa các tab cùng origin bằng giao dịch IndexedDB.
-- Combo bắp nước, tổng tiền minh bạch, snapshot giá, thanh toán VNPAY/MoMo/thẻ **giả lập** với kịch bản thành công hoặc bị từ chối rồi thử lại.
-- Vé QR, tải PNG, in vé, xem lại qua reload trên thiết bị. Danh tính demo lưu local, không phải đăng nhập thật.
-- Dashboard: tổng quan, biểu đồ theo rạp, thêm/sửa/ẩn phim, lịch chiếu, đơn, giá/trạng thái combo và phòng. Khu vực công khai để thực hành trên dữ liệu trình duyệt, không phải phân quyền quản trị thật.
-
-## Chạy và kiểm tra
-
-Node.js 22+ (CI dùng 24):
+Node 22.12+ (CI Node 24):
 
 ```sh
 npm ci
+# Sao chép .env.example -> .env, đặt secret/mật khẩu quản trị riêng.
 npm run dev
 ```
 
-Mở đường dẫn được in ra, có `/hoa-hoa-cinema/`. Bản đóng gói: `npm run build` rồi `npm run preview`. Sau khi cài thư viện, hình đã được lưu trong dự án nên demo local không cần CDN; trailer vẫn cần Internet. Không mở `index.html` qua `file://`. Chưa có service worker cho tải lại trang Pages khi mất mạng.
+React: `http://localhost:5173/hoa-hoa-cinema/`; Express API: `http://localhost:3001/api/health`. Vite proxy API khi phát triển. Bản production local: `npm run build` rồi `npm start`, mở `http://localhost:3001/hoa-hoa-cinema/` để dùng UI/API cùng origin.
+
+`SESSION_SECRET` ít nhất 32 ký tự ngẫu nhiên; `ADMIN_PASSWORD` ít nhất 12 ký tự. Không cấu hình mật khẩu thì admin bị khóa. Secret/database URL chỉ ở server, không dùng tiền tố `VITE_`. Xem [.env.example](.env.example).
+
+Không có `DATABASE_URL`: file server lưu đơn và danh mục qua restart, chỉ dùng một tiến trình. Có PostgreSQL: transaction/row lock chống tranh ghế giữa các tiến trình, bảng trong schema private, không mở anon/authenticated. Giữ chỗ/giá/quyền sở hữu đều được xác minh trong Express, không tin giá hoặc owner do client gửi.
+
+## Tính năng
+
+- React component, JSX, hooks và context; tìm kiếm/lọc/sắp xếp/lưu phim, chi tiết và trailer chỉ tải sau khi chọn phát.
+- 35 phim thật với 70 ảnh lưu kèm nguồn; 30 phim mở suất demo, 5 phim sắp mở suất demo.
+- 3 rạp mô phỏng, 12 phòng × 80 ghế, giữ 5 phút, tối đa 8 ghế, hủy/hết hạn, chống trùng phiên khách.
+- Combo và snapshot giá; VNPAY/MoMo/thẻ giả lập, từ chối/thử lại, checkout idempotent; QR tải PNG/in vé.
+- Dashboard React đăng nhập qua Express; quản lý phim, suất/trùng lịch, đơn, combo và phòng. Offline build có Dashboard thực hành riêng, không giả danh quyền admin thật.
+- Bố cục responsive desktop, iPad, iPhone, Android. Phiên khách HttpOnly giữ quyền xem vé trên cùng trình duyệt; chưa có tài khoản khách/email.
+
+## Kiểm thử
 
 ```sh
 npm test
 npm run build
 npx playwright install chromium
+npm run test:fullstack
+npm run build:offline
 npm run test:e2e
 ```
 
-Mở preview tại cổng 4173 để chạy `npm run test:a11y` và `npm run capture`. Đổi cổng bằng `PREVIEW_PORT` cho kiểm thử; ảnh dùng `DEMO_URL` và `SCREENSHOT_DIR` để đổi đích và thư mục lưu. CI kiểm thử cả PostgreSQL 17 bằng hai session với `npm run test:postgres` trên database test rỗng, dùng một lần. Không chạy fixture test trên database thật.
+Preview offline cổng 4173 để chạy `npm run test:a11y` / `npm run capture`. `npm run test:postgres` cần PostgreSQL test rỗng với `TEST_DATABASE_URL`, chỉ dùng database disposable. CI chạy unit/API, PostgreSQL concurrency, React + Express thật và hồi quy responsive offline. Trạng thái PASS phải xem ở PR/CI thực tế.
 
-Chi tiết tiêu chí, phạm vi và kết quả local: [nghiệm thu Premium v2](docs/premium-acceptance.md). Số test cụ thể, SHA và trạng thái CI có trong PR và báo cáo của từng bản; không mặc nhiên xem có script là đã PASS.
+## Online và hosting miễn phí
 
-## Nội dung và hình ảnh
+[Website Pages](https://gapro8388.github.io/hoa-hoa-cinema/) là bản demo đã xuất bản; chỉ được gọi là React khi metadata `deployment.json` xác nhận v3. GitHub Pages không chạy Node/Express. Build `npm run build:offline` dùng IndexedDB có banner **chưa kết nối Express**, không tự chuyển offline khi API lỗi.
 
-Phim thật; lịch chiếu, độ tuổi hướng dẫn, rạp, giá và doanh thu là mô phỏng. 30 phim mở suất demo, 5 phim sắp mở suất demo; đây không phải thông báo khởi chiếu thật.
+Bản đầy đủ chuẩn bị tại [render.yaml](render.yaml): Render Free phục vụ React + Express cùng origin, PostgreSQL riêng Nhóm 7 để giữ dữ liệu qua restart/redeploy. Chưa có tài khoản hosting/database hoặc URL backend được cấu hình, nên không tuyên bố backend đã online. Không thuê VPS. PR mới cần review trước merge; bản v2 đã merge qua PR #3.
 
-Hình tham khảo TMDB dùng trong đồ án phi thương mại, bản quyền thuộc hãng phim/chủ sở hữu, **không thuộc giấy phép MIT của mã nguồn**. Xem [thông báo quyền hình](public/media/NOTICE.md) và [nguồn từng ảnh](public/media/sources.json), hoặc mục “Về dự án & nguồn nội dung” trên website. Một số backdrop là crop từ poster, được ghi nhãn. Nội dung giới thiệu Việt được biên soạn ngắn cho demo; trailer giữ trên kênh YouTube gốc, không mirror video. Không tuyên bố có quyền chiếu hoặc phân phối các phim.
+Chi tiết API, bảo mật, database, giới hạn Free, triển khai và cấu trúc phục vụ báo cáo: **[React + Express](docs/react-express.md)**. [Nghiệm thu v2](docs/premium-acceptance.md) là bằng chứng lịch sử, không thay cho kiểm thử v3. [README v2](docs/premium-v2-readme.md) được lưu để đối chiếu.
 
-Không cần TMDB API key để chạy snapshot dữ liệu đã tuyển chọn. `npm run audit:media` kiểm tra URL ảnh gốc và YouTube oEmbed; `npm run cache:artwork` tải lại cache kèm nguồn. Không commit token hoặc dữ liệu người dùng thật. Chuyển sang kinh doanh cần quyền nội dung và cấu hình vận hành phù hợp.
+## Nguồn nội dung
 
-## Xuất bản và review
+Tư liệu TMDB/YouTube chỉ tham khảo đồ án phi thương mại; quyền ảnh thuộc chủ sở hữu phim, không thuộc MIT của source. [Quyền ảnh](public/media/NOTICE.md), [nguồn từng ảnh](public/media/sources.json). Một số phông nền crop từ poster; trailer nhúng từ kênh gốc, không mirror. Không cần TMDB API key với snapshot. Lịch, tuổi hướng dẫn, rạp, giá, sản phẩm và thanh toán đều mô phỏng; vé QR không có giá trị vào rạp.
 
-Mã nguồn v2 trên nhánh `hhc/premium-cinema-v2`, tạo PR vào `main` và review trước merge. Không tự merge. Demo có thể được xuất bản riêng từ `gh-pages` bằng snapshot build đã qua CI; `deployment.json` ghi source SHA và bằng chứng CI.
-
-Quy trình cập nhật: kiểm thử source → build → đưa nội dung `dist/`, `.nojekyll` và thông tin nguồn lên `gh-pages` → chờ Pages deployment PASS → kiểm tra website công khai bằng trình duyệt và ảnh chụp. Workflow từ `main` sau review cũng được giữ trong `.github/workflows/pages.yml`.
-
-## Kiến trúc và giới hạn
-
-Vanilla JS + Vite, QRCode, IndexedDB, Playwright, PGlite và PostgreSQL trong CI. Không có Auth/Supabase live, cổng thanh toán thật, email, hoàn tiền hoặc check-in vào rạp. Migration Supabase là phần chuẩn bị: [hướng dẫn](docs/supabase.md), [báo cáo/ERD](docs/academic.md). V2 giữ bộ nhớ riêng, không xóa dữ liệu v1.
-
-Mã và tài nguyên chỉ phục vụ `GaPro8388/hoa-hoa-cinema`; dùng GitHub Pages và GitHub-hosted runner, không thuê VPS và không dùng tài nguyên TTTM-app.
+Migration Supabase normalized v1 trong `supabase/` được giữ làm tài liệu; persistence mà Express v3 dùng nằm tại `server/migrations/`. Chưa nối Supabase Auth, email, cổng tiền thật, hóa đơn/hoàn tiền hoặc check-in. Không đưa dữ liệu cá nhân hoặc thanh toán thật vào đồ án.

@@ -69,6 +69,7 @@ web_modules/
 .env
 .env.*
 !.env.example
+!.env.offline
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -156,9 +157,12 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 # Group 7 build and runtime artifacts
+server/data/
+qa-artifacts/
 dist/
 test-results/
 playwright-report/
 .env
 .env.*
 !.env.example
+!.env.offline
