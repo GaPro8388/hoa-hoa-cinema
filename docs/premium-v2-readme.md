@@ -53,4 +53,4 @@ Quy trình cập nhật: kiểm thử source → build → đưa nội dung `dis
 
 Vanilla JS + Vite, QRCode, IndexedDB, Playwright, PGlite và PostgreSQL trong CI. Không có Auth/Supabase live, cổng thanh toán thật, email, hoàn tiền hoặc check-in vào rạp. Migration Supabase là phần chuẩn bị: [hướng dẫn](docs/supabase.md), [báo cáo/ERD](docs/academic.md). V2 giữ bộ nhớ riêng, không xóa dữ liệu v1.
 
-Mã và tài nguyên chỉ phục vụ `GaPro8388/hoa-hoa-cinema`; dùng GitHub Pages và GitHub-hosted runner, không thuê VPS và không dùng tài nguyên TTTM-app.
+Mã và tài nguyên phục vụ `GaPro8388/hoa-hoa-cinema`; dùng GitHub Pages và GitHub-hosted runner, không thuê VPS.

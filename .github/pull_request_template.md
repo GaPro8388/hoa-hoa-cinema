@@ -8,4 +8,4 @@ Mô tả hành vi và phạm vi Nhóm 7.
 - Kiểm thử đã chạy và kết quả:
 - Hạn chế còn lại:
 
-Review trước khi merge. Không dùng tài nguyên TTTM.
+Review trước khi merge.

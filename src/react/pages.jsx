@@ -708,8 +708,7 @@ export function About() {
       <h1>Về Hoà Hoà Cinema.</h1>
       <h2>Chủ nhiệm: Phạm Phước Hòa</h2>
       <p>
-        Thành viên: Phạm Tuấn Anh. Dự án học thuật độc lập, không dùng tài
-        nguyên TTTM-app.
+        Thành viên: Phạm Tuấn Anh. Dự án học thuật của Nhóm 7.
       </p>
       <h2>Công nghệ triển khai</h2>
       <p>

@@ -2,7 +2,7 @@
 
 Đồ án **Nhóm 7** · Chủ nhiệm **Phạm Phước Hòa** · Thành viên Phạm Tuấn Anh.
 
-**Frontend: React.js. Backend: Node.js + Express.js.** Giao diện điện ảnh tiếng Việt với 35 phim thật, lịch chiếu/ghế/combo mô phỏng, checkout giả lập, QR và Dashboard. Dự án độc lập với TTTM-app, không thu tiền thật.
+**Frontend: React.js. Backend: Node.js + Express.js.** Giao diện điện ảnh tiếng Việt với 35 phim thật, lịch chiếu/ghế/combo mô phỏng, checkout giả lập, QR và Dashboard. Dự án học thuật của Nhóm 7, không thu tiền thật.
 
 ## Chạy full stack
 
