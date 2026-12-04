@@ -92,7 +92,7 @@ export function Header({ route }) {
           <a className="icon-button" href="#movies" aria-label="Tìm kiếm phim">
             <Icon name="search" />
           </a>
-          <a className="ticket-link" href="#tickets">
+          <a className="ticket-link" href="#tickets" aria-label="Vé của tôi">
             <Icon name="ticket" />
             <span>Vé của tôi</span>
           </a>
