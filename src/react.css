@@ -1,0 +1,218 @@
+.svg-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.ticket-link .svg-icon {
+  display: inline-flex;
+}
+.admin-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-bottom: 22px;
+}
+@media (max-width: 1100px) {
+  .admin-chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.editorial-banner {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin: 50px 0;
+}
+.editorial-banner > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.editorial-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b0e12ed, #0b0e1230);
+}
+.editorial-banner .editorial-copy {
+  position: relative;
+  z-index: 1;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+.experience-section {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+.experience-section > h2 {
+  font-size: clamp(26px, 4vw, 44px);
+  margin: 20px 0 40px;
+}
+.mode-banner {
+  padding: 9px 20px;
+  text-align: center;
+  background: #2b2316;
+  color: #f0d39d;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.catalog-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--muted);
+}
+.login-panel {
+  max-width: 600px;
+  margin: 70px auto;
+}
+.login-panel form {
+  display: grid;
+  gap: 20px;
+}
+.login-panel h1 {
+  font-size: clamp(28px, 5vw, 44px);
+}
+.legal-page {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  line-height: 1.8;
+}
+.legal-page h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  margin-bottom: 35px;
+}
+.legal-page h2 {
+  margin-top: 30px;
+}
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+.credits-grid article {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.credits-grid a {
+  color: var(--gold-light);
+}
+.closing-section {
+  text-align: center;
+  padding: 80px 20px;
+}
+.closing-section h2 {
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.2;
+  margin: 25px 0;
+}
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.catalog-controls > label:first-child {
+  flex: 1;
+  min-width: min(100%, 240px);
+}
+.catalog-controls select {
+  max-width: 100%;
+}
+.catalog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.catalog-tabs button {
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+}
+.catalog-tabs .active {
+  color: var(--gold-light);
+  border-color: var(--gold);
+}
+.trailer-placeholder iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  border: 0;
+  aspect-ratio: 16/9;
+}
+.chart-row {
+  margin: 25px 0;
+}
+.bar-chart > .chart-row {
+  display: block;
+}
+.bar-chart > .chart-row > div:first-child {
+  display: flex;
+  grid-row: auto;
+  height: auto;
+  overflow: visible;
+  background: transparent;
+  border-radius: 0;
+  align-items: baseline;
+  gap: 12px;
+  line-height: 1.5;
+}
+.bar-chart > .chart-row > .chart-track {
+  grid-row: auto;
+  height: 8px;
+}
+.admin-sidebar > .text-link {
+  display: block;
+  margin-top: 18px;
+}
+.chart-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chart-track {
+  height: 8px;
+  border-radius: 8px;
+  background: #ffffff0a;
+  margin-top: 10px;
+}
+.chart-track i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  border-radius: 8px;
+}
+@media (max-width: 600px) {
+  .catalog-controls {
+    flex-direction: column;
+  }
+  .catalog-controls > label {
+    width: 100%;
+  }
+  .catalog-controls select {
+    width: 100%;
+  }
+  .mode-banner {
+    font-size: 9px;
+  }
+  .catalog-result {
+    font-size: 12px;
+  }
+}

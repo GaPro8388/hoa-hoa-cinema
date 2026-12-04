@@ -21,7 +21,7 @@ try {
     await page.goto(
       `http://127.0.0.1:${process.env.PREVIEW_PORT || 4173}/hoa-hoa-cinema/#${route}`,
     );
-    await page.locator("h1").waitFor();
+    await page.locator("#content h1").waitFor();
     const r = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();

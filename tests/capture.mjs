@@ -7,7 +7,7 @@ await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 const report = [];
 async function capture(page, name, fullPage = false) {
-  await page.locator("h1").waitFor();
+  await page.locator("#content h1").waitFor();
   await page.evaluate(() =>
     document.querySelectorAll("img").forEach((img) => (img.loading = "eager")),
   );

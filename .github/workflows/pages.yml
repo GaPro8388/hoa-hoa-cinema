@@ -1,11 +1,12 @@
-name: Deploy reviewed demo to Pages
+name: Deploy reviewed React demo to Pages
 on:
   workflow_run:
     workflows: ["Group 7 checks"]
     types: [completed]
     branches: [main]
 permissions:
-  contents: read
+  contents: write
+  pages: write
 concurrency:
   group: group7-pages
   cancel-in-progress: true
@@ -23,21 +24,26 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - run: npm run build:offline
+      - name: Publish to configured gh-pages branch
+        env:
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          node scripts/deployment-metadata.mjs
+          touch dist/.nojekyll
+          cd dist
+          git init -b gh-pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git --git-dir=../.git config --get remote.origin.url > /tmp/hhc-origin
+          git remote add origin "$(cat /tmp/hhc-origin)"
+          git fetch --depth=1 origin gh-pages
+          git reset --soft FETCH_HEAD
+          git add --all
+          git commit -m "deploy: reviewed React frontend ${SOURCE_SHA}"
+          AUTH_HEADER=$(git --git-dir=../.git config --get http.https://github.com/.extraheader)
+          git -c "http.https://github.com/.extraheader=$AUTH_HEADER" push origin HEAD:gh-pages
+      - name: Request branch-based Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
