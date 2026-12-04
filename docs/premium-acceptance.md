@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Hoà Hoà Cinema, Nhóm 7. Chủ nhiệm Phạm Phước Hòa; thành viên Phạm Tuấn Anh. Website mô phỏng học thuật với ngôn ngữ thiết kế điện ảnh, không phải hệ thống rạp thương mại đang vận hành. Không sử dụng mã nguồn, runner, VPS, database hoặc khóa của TTTM-app.
+Hoà Hoà Cinema, Nhóm 7. Chủ nhiệm Phạm Phước Hòa; thành viên Phạm Tuấn Anh. Website mô phỏng học thuật với ngôn ngữ thiết kế điện ảnh, không phải hệ thống rạp thương mại đang vận hành.
 
 ## Chức năng
 

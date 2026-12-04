@@ -1,6 +1,6 @@
 # React.js + Node.js / Express.js — Nhóm 7
 
-Chủ nhiệm **Phạm Phước Hòa**. Thành viên Phạm Tuấn Anh. Repository duy nhất `GaPro8388/hoa-hoa-cinema`; không dùng tài nguyên TTTM-app.
+Chủ nhiệm **Phạm Phước Hòa**. Thành viên Phạm Tuấn Anh. Repository của Nhóm 7: `GaPro8388/hoa-hoa-cinema`.
 
 ## Cấu trúc đúng yêu cầu môn học
 
