@@ -2,14 +2,11 @@
   "project": "Hoà Hoà Cinema",
   "group": 7,
   "lead": "Phạm Phước Hòa",
-  "version": "2.0.0",
-  "source_commit": "bcc58b5f213c655076934597ce43e608bdd21ebb",
-  "source_tree": "84ab08acceab7a1042d6b38579437a4a885f9a68",
-  "pull_request": "https://github.com/GaPro8388/hoa-hoa-cinema/pull/3",
-  "ci": "https://github.com/GaPro8388/hoa-hoa-cinema/actions/runs/46466209899",
-  "film_count": 35,
+  "version": "3.0.0",
+  "source_commit": "6f1dafb4121ff732b49f074f4fa605a20a423c83",
+  "frontend": "React.js",
+  "backend": "not connected in Pages offline build",
+  "mode": "offline",
   "checkout": "simulated",
-  "storage": "browser IndexedDB",
-  "supabase_connected": false,
-  "published_at": "2026-11-30T16:52:20.1441387Z"
+  "published_at": "2026-12-04T05:08:12.633Z"
 }
