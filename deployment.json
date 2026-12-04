@@ -3,10 +3,10 @@
   "group": 7,
   "lead": "Phạm Phước Hòa",
   "version": "3.0.0",
-  "source_commit": "6f1dafb4121ff732b49f074f4fa605a20a423c83",
+  "source_commit": "b0800af05793e68cd7231e8be62fb95260b9502b",
   "frontend": "React.js",
   "backend": "not connected in Pages offline build",
   "mode": "offline",
   "checkout": "simulated",
-  "published_at": "2026-12-04T05:08:12.633Z"
+  "published_at": "2026-12-04T05:30:09.844Z"
 }
