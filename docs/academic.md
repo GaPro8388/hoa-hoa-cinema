@@ -1,5 +1,7 @@
 # Báo cáo nền tảng — Nhóm 7
 
+> Tài liệu lịch sử của nền tảng v1/Supabase. Bản hiện tại dùng **React.js + Node.js/Express.js**: xem [kiến trúc và triển khai v3](react-express.md). Không dùng mô tả backend dự kiến dưới đây để báo cáo trạng thái đã tích hợp của v3.
+
 **Đề tài:** Movie Ticket Booking System — Hoà Hoà Cinema. **Chủ nhiệm:** Phạm Phước Hòa. **Thành viên:** Phạm Tuấn Anh.
 
 ## Bài toán và phạm vi

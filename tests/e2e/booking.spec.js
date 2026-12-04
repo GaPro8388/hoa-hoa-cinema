@@ -198,7 +198,7 @@ test("all primary routes fit viewport without document overflow", async ({
     "admin",
   ]) {
     await page.goto(`./#${hash}`);
-    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("#content h1")).toBeVisible();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth + 1,
